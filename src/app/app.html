@@ -1,0 +1,47 @@
+<main>
+
+  <div class="header">
+    <app-header></app-header>
+
+    @if (!loggedIn()) {
+    <div class="login">
+      <input
+        type="text"
+        [ngModel]="name()"
+        (ngModelChange)="name.set($event)"
+        placeholder="Nom d'usuari"
+      />
+      <button (click)="login()">Iniciar sessió</button>
+    </div>
+    }
+  </div>
+
+  @if (loggedIn()) {
+
+  <div class="content">
+    <p class="welcome">Benvingut/da {{ name() }}</p>
+
+    <div class="content-row">
+
+      <div class="sidebar">
+        <app-images-list
+          [images]="imgFiles()"
+          (imageSelected)="selectImage($event)"
+          (imageAdded)="addImage($event)"
+          (randomClicked)="onButtonClicked()"
+        ></app-images-list>
+      </div>
+
+      <div class="mainview">
+        <app-image-detail
+          [image]="imgFile"
+        ></app-image-detail>
+      </div>
+
+    </div>
+  </div>
+
+  }
+
+  <router-outlet></router-outlet>
+</main>

@@ -1,0 +1,44 @@
+.add-image {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+    width: 100%;
+    align-items: center;
+}
+
+.add-image input {
+    width: 100%;
+    max-width: 140px;
+    padding: 6px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.thumbnails {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    align-items: center;
+}
+
+.thumb {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.thumb:hover {
+    border-color: #666;
+}
+
+button {
+    width: 100%;
+    max-width: 160px;
+    padding: 6px;
+    cursor: pointer;
+    margin: 8px;
+}

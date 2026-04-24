@@ -1,0 +1,18 @@
+<div class="add-image">
+    <input type="text" placeholder="Nom imatge o URL" [ngModel]="newImage()" (ngModelChange)="newImage.set($event)" />
+    <button (click)="addImage()">Afegir</button>
+</div>
+
+@if (images().length > 0) {
+
+<div class="thumbnails">
+    @for (file of images(); track file; let idx = $index) {
+    <img [src]="getSrc(file)" class="thumb" (click)="selectImage(idx)" />
+    }
+</div>
+
+<button (click)="random()">
+    Imatge aleatòria
+</button>
+
+}
